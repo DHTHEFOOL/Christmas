@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng sinh an lành, Quỳnh Như!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* --- Cài đặt chung & Nền Aurora --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            /* Hiệu ứng nền cực quang chuyển động */
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364, #4a1c4f, #1b2735);
+            background-size: 400% 400%;
+            animation: auroraBG 15s ease infinite;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        @keyframes auroraBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Dây đèn nháy trang trí --- */
+        .light-rope {
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            position: absolute;
+            z-index: 1;
+            margin: -15px 0 0 0;
+            padding: 0;
+            pointer-events: none;
+            width: 100%;
+            top: 0;
+        }
+        .light-rope li {
+            position: relative;
+            animation-fill-mode: both; 
+            animation-iteration-count: infinite;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: block;
+            width: 12px;
+            height: 28px;
+            border-radius: 50%;
+            margin: 20px;
+            display: inline-block;
+            background: #00f7a5;
+            box-shadow: 0px 4.66667px 24px 3px #00f7a5;
+            animation-name: flash-1;
+            animation-duration: 2s;
+        }
+        .light-rope li:nth-child(2n+1) {
+            background: #00ffff;
+            box-shadow: 0px 4.66667px 24px 3px rgba(0, 255, 255, 0.5);
+            animation-name: flash-2;
+            animation-duration: 0.4s;
+        }
+        .light-rope li:nth-child(4n+2) {
+            background: #f70094;
+            box-shadow: 0px 4.66667px 24px 3px #f70094;
+            animation-name: flash-3;
+            animation-duration: 1.1s;
+        }
+        @keyframes flash-1 { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        @keyframes flash-2 { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        @keyframes flash-3 { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+        /* --- Các biểu tượng rơi (Tuyết, Ông già Noel, v.v.) --- */
+        .floating-icon {
+            position: absolute;
+            top: -50px;
+            color: #fff;
+            user-select: none;
+            z-index: 0;
+            animation-name: fall, sway;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        @keyframes sway { 0%, 100% { margin-left: 0; } 50% { margin-left: 50px; } }
+
+        /* --- Hiệu ứng con trỏ chuột phép thuật --- */
+        .magic-particle {
+            position: absolute;
+            pointer-events: none;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            animation: fadeOut 1s forwards ease-out;
+            z-index: 9999;
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; transform: scale(2) translateY(-20px); }
+        }
+
+        /* --- Hộp quà --- */
+        .container { text-align: center; z-index: 10; position: relative; }
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 25px rgba(255,215,0,0.8));
+            animation: wobble 2s infinite;
+            position: relative;
+        }
+        /* Thêm cái nơ nhỏ trên hộp quà */
+        .gift-box::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 50px;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .gift-box:hover { transform: scale(1.15) rotate(5deg); }
+        @keyframes wobble {
+            0% { transform: rotate(0deg); }
+            15% { transform: rotate(-5deg); }
+            30% { transform: rotate(3deg); }
+            45% { transform: rotate(-3deg); }
+            60% { transform: rotate(2deg); }
+            75% { transform: rotate(-1deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .click-text {
+            margin-top: 25px;
+            font-size: 22px;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 50% { opacity: 0.5; scale: 0.95; } }
+
+        /* --- Thiệp chúc mừng (Glassmorphism cao cấp) --- */
+        .card {
+            display: none;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: #fff;
+            padding: 40px;
+            border-radius: 25px;
+            width: 85%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 0 20px rgba(255,255,255,0.1);
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            transform: scale(0);
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card.show { transform: scale(1); }
+
+        /* Trang trí góc thiệp */
+        .card-decor {
+            position: absolute;
+            width: 80px;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        .decor-tl { top: -10px; left: -10px; transform: rotate(-45deg); }
+        .decor-br { bottom: -10px; right: -10px; transform: rotate(135deg); }
+        
+        .card h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ff4757;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .message-content {
+            font-size: 19px;
+            line-height: 1.8;
+            min-height: 150px;
+            text-align: left;
+            padding: 0 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.8);
+            box-shadow: 0 0 30px rgba(255,255,255,0.4);
+            margin-bottom: 25px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .avatar:hover { transform: rotate(10deg) scale(1.05); }
+
+        .heart { color: #ff4757; display: inline-block; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* Nút phát nhạc ẩn */
+        #music-control { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/qrl9qw.mp3" type="audio/mpeg">
+    </audio>
+
+    <ul class="light-rope">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div class="container" id="gift-container">
+        <div class="gift-box" onclick="openGift()">🎁</div>
+        <div class="click-text">Quỳnh Như ơi, có quà Giáng sinh nè! 👇</div>
+    </div>
+
+    <div class="card" id="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2318/2318378.png" class="card-decor decor-tl" alt="decor">
+        <img src="https://cdn-icons-png.flaticon.com/512/2318/2318378.png" class="card-decor decor-br" alt="decor">
+
+       <img src="https://files.catbox.moe/qxkqt5.jpg" class="avatar" alt="Quỳnh Như">
+
+        <h1>Merry Christmas!</h1>
+        
+        <div class="message-content" id="typewriter-text"></div>
+    </div>
+
+    <script>
+        // --- CẤU HÌNH LỜI CHÚC ---
+        const greetingText = `Gửi Nguyễn Quỳnh Như ❤️,<br><br>
+        Giáng sinh năm nay thật đặc biệt vì có Như xuất hiện trong câu chuyện của tớ. 🎄<br>
+        Chúc Như một mùa Noel ấm áp, luôn xinh đẹp rạng rỡ và ngập tràn hạnh phúc.<br>
+        Mong rằng mọi điều ước của cậu trong đêm nay đều sẽ thành hiện thực. ✨<br><br>
+        Merry Christmas, my special one! 🎅❄️`;
+
+        // ---------------------------------------------------
+
+        // Hiệu ứng Con trỏ chuột phép thuật (Magic Mouse Trail)
+        document.addEventListener('mousemove', function(e) {
+            let body = document.querySelector('body');
+            let particle = document.createElement('span');
+            particle.classList.add('magic-particle');
+            // Lấy vị trí chuột
+            let x = e.clientX;
+            let y = e.clientY;
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            // Kích thước ngẫu nhiên cho hạt bụi phép
+            let size = Math.random() * 8 + 4;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            body.appendChild(particle);
+
+            // Xóa hạt bụi sau khi hiệu ứng kết thúc
+            setTimeout(() => {
+                particle.remove();
+            }, 1000);
+        });
+
+
+        // Hiệu ứng rơi hỗn hợp (Tuyết + Biểu tượng Noel)
+        function createFloatingIcons() {
+            const iconContainer = document.createElement('div');
+            // Danh sách các biểu tượng sẽ rơi
+            const icons = ['❄', '❅', '❆', '🎅', '🎄', '🦌', '⛄', '🍪', '🔔', '🎁'];
+            iconContainer.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            iconContainer.classList.add('floating-icon');
+            
+            // Vị trí và tốc độ ngẫu nhiên
+            iconContainer.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 5 + 5; // Từ 5s đến 10s
+            iconContainer.style.animationDuration = `${duration}s, ${duration/2}s`; 
+            
+            // Kích thước ngẫu nhiên
+            iconContainer.style.fontSize = Math.random() * 20 + 15 + 'px';
+            // Độ mờ ngẫu nhiên
+            iconContainer.style.opacity = Math.random() * 0.6 + 0.4;
+            
+            document.body.appendChild(iconContainer);
+            
+            // Xóa sau khi rơi xong
+            setTimeout(() => {
+                iconContainer.remove();
+            }, duration * 1000);
+        }
+        // Tạo biểu tượng mới mỗi 200ms
+        setInterval(createFloatingIcons, 200);
+
+
+        // Hàm mở quà
+        function openGift() {
+            const giftContainer = document.getElementById('gift-container');
+            const card = document.getElementById('card');
+            const music = document.getElementById('bg-music');
+
+            giftContainer.style.display = 'none';
+            card.style.display = 'block';
+            
+            setTimeout(() => {
+                card.classList.add('show');
+                typeWriter(); 
+            }, 100);
+
+            // Bắn pháo giấy hoành tráng hơn
+            launchConfetti();
+
+            // Phát nhạc
+            music.volume = 0.6;
+            music.play().catch(e => console.log("Cần tương tác để phát nhạc"));
+        }
+
+        // Hiệu ứng gõ chữ (Typewriter)
+        let i = 0;
+        function typeWriter() {
+            const element = document.getElementById("typewriter-text");
+            const content = greetingText; 
+            if (i < content.length) {
+                if (content.substring(i, i + 4) === "<br>") {
+                    element.innerHTML += "<br>";
+                    i += 4;
+                } else {
+                    element.innerHTML += content.charAt(i);
+                    i++;
+                }
+                setTimeout(typeWriter, 40); 
+            }
+        }
+
+        // Hiệu ứng Pháo giấy (Confetti) - Bắn nhiều đợt
+        function launchConfetti() {
+            const defaults = { spread: 360, ticks: 100, gravity: 0, decay: 0.94, startVelocity: 30, shapes: ['star'] };
+            
+            function shoot() {
+              confetti({ ...defaults, particleCount: 40, scalar: 1.2, shapes: ['star'] });
+              confetti({ ...defaults, particleCount: 10, scalar: 0.75, shapes: ['circle'] });
+            }
+            
+            setTimeout(shoot, 0);
+            setTimeout(shoot, 100);
+            setTimeout(shoot, 200);
+        }
+    </script>
+</body>
+</html>
